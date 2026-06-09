@@ -1,0 +1,601 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: #1a1535;
+  background-color: #f8f7ff;
+  line-height: 1.6;
+}
+
+/* Les couleurs utilisées partout */
+
+:root {
+  --violet:       #7c3aed;
+  --violet-clair: #ede9fe;
+  --gris:         #6b6690;
+  --blanc:        #ffffff;
+  --bordure:      #e8e4f5;
+}
+
+/* MENU NAVIGATION */
+
+nav {
+  background-color: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+  padding: 12px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo img {
+  height: 50px;
+  width: auto;
+}
+
+.nav-liens {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-liens a {
+  text-decoration: none;
+  color: var(--gris);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.nav-liens a:hover {
+  color: var(--violet);
+}
+
+/* LES BOUTONS */
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.btn-violet {
+  background-color: var(--violet);
+  color: var(--blanc);
+}
+
+.btn-violet:hover {
+  background-color: #6d28d9;
+}
+
+.btn-contour {
+  background-color: var(--blanc);
+  color: var(--violet);
+  border: 2px solid var(--violet);
+}
+
+.btn-contour:hover {
+  background-color: var(--violet-clair);
+}
+
+/* LE HERO */
+
+.hero {
+  background: linear-gradient(135deg, #faf9ff, #f0ebff, #e8f4ff);
+  padding: 80px 5%;
+}
+
+/* Grille 3 colonnes : photo | texte | carte */
+.hero-contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 160px 1fr 300px;
+  gap: 30px;
+  align-items: center;
+}
+
+.hero-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #c4b5fd;
+  display: block;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--violet-clair);
+  color: var(--violet);
+  border: 1px solid #c4b5fd;
+  border-radius: 50px;
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero-texte h1 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.hero-titre {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--gris);
+  margin-bottom: 12px;
+}
+
+.hero-desc {
+  color: var(--gris);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.hero-boutons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Carte blanche à droite */
+.hero-carte {
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+
+.carte-titre {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.carte-sous-titre {
+  color: #0891b2;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.carte-label {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.hero-carte hr {
+  border: none;
+  border-top: 1px solid var(--bordure);
+  margin: 10px 0;
+}
+
+/* TAGS — petites étiquettes colorées */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tags span {
+  background-color: var(--violet-clair);
+  color: var(--violet);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: bold;
+}
+
+/* LES ÉLÉMENTS COMMUNS AUX SECTIONS */
+
+.contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--violet);
+  margin-bottom: 6px;
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.section-sous-titre {
+  color: var(--gris);
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+
+/* LES COMPÉTENCES */
+
+.competences {
+  background-color: var(--blanc);
+  padding: 80px 5%;
+}
+
+.grille-competences {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.competence {
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.competence:hover {
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.12);
+}
+
+.competence img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.competence h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.competence p {
+  font-size: 0.83rem;
+  color: var(--gris);
+}
+
+/* LES PROJETS */
+
+.projets {
+  padding: 80px 5%;
+}
+
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.projet {
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.projet:hover {
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.12);
+}
+
+/* Image screenshot en haut de la carte */
+.projet > img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* logo Kasa sur fond sombre */
+.img-kasa {
+  background-color: #1a1a1a;
+  object-fit: contain !important;
+  padding: 40px;
+}
+
+.projet-corps {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.projet-num {
+  font-size: 0.68rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gris);
+}
+
+.projet-type {
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.projet-corps h3 {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.projet-contexte {
+  font-size: 0.8rem;
+  color: var(--gris);
+  font-style: italic;
+  border-left: 3px solid #c4b5fd;
+  padding-left: 8px;
+}
+
+.projet-corps p {
+  font-size: 0.83rem;
+  color: var(--gris);
+  flex: 1;
+}
+
+/* Tags bleus dans les projets */
+.projet-corps .tags span {
+  background-color: #eff6ff;
+  color: #3b82f6;
+}
+
+.projet-pied {
+  padding: 12px 16px;
+  border-top: 1px solid var(--bordure);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lien-projet {
+  text-decoration: none;
+  color: var(--violet);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.lien-projet:hover {
+  text-decoration: underline;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.badge-ok {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* SECTION CONTACT */
+
+.contact {
+  background-color: var(--blanc);
+  padding: 80px 5%;
+}
+
+.contact-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-ligne {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.info-icone {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 2px;
+}
+
+.info-valeur {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.contact-boutons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.contact-details {
+  background-color: var(--violet-clair);
+  border: 1px solid #c4b5fd;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.contact-details h3 {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--violet);
+  margin-bottom: 16px;
+}
+
+.detail-ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.detail-ligne span {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-ligne p {
+  color: var(--gris);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+/* FOOTER */
+
+footer {
+  background-color: #1a1535;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  padding: 24px;
+  font-size: 0.85rem;
+}
+
+/* RESPONSIVE — TABLETTE (max 900px) */
+
+@media (max-width: 900px) {
+
+  .hero-contenu {
+    grid-template-columns: 140px 1fr;
+  }
+
+  .hero-carte {
+    grid-column: 1 / -1;
+  }
+
+  .contact-grille {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* RESPONSIVE — MOBILE (max 680px) */
+
+@media (max-width: 680px) {
+
+  nav {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 12px 4%;
+  }
+
+  .nav-liens {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 50px 4%;
+  }
+
+  .hero-contenu {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero-photo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .hero-texte h1 {
+    font-size: 1.6rem;
+    white-space: nowrap;
+  }
+
+  .hero-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 15px auto;
+  }
+
+  .hero-boutons {
+    justify-content: center;
+  }
+
+  .hero-carte {
+    grid-column: 1;
+  }
+
+  .grille-competences {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grille-projets {
+    grid-template-columns: 1fr;
+  }
+
+  .competences,
+  .projets,
+  .contact {
+    padding: 50px 4%;
+  }
+}
+
+/* RESPONSIVE — TRÈS PETIT MOBILE (max 400px) */
+
+@media (max-width: 400px) {
+
+  .hero-texte h1 {
+    font-size: 1.3rem;
+  }
+
+  .grille-competences {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-boutons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
