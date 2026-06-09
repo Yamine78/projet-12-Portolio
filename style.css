@@ -16,9 +16,9 @@ body {
 /* Les couleurs utilisées partout */
 
 :root {
-  --violet:       #7c3aed;
+  --violet:       #6020c8;
   --violet-clair: #ede9fe;
-  --gris:         #6b6690;
+  --gris:         #4a4670;
   --blanc:        #ffffff;
   --bordure:      #e8e4f5;
 }
@@ -169,7 +169,7 @@ nav {
 }
 
 .carte-sous-titre {
-  color: #0891b2;
+  color: #0e7490;
   font-weight: bold;
   font-size: 0.8rem;
   margin-bottom: 8px;
@@ -363,8 +363,8 @@ section h2 {
 
 /* Tags bleus dans les projets */
 .projet-corps .tags span {
-  background-color: #eff6ff;
-  color: #3b82f6;
+  background-color: #dbeafe;
+  color: #1d4ed8;
 }
 
 .projet-pied {
